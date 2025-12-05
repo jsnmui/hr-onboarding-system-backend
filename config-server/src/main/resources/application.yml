@@ -1,0 +1,25 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/beaconfire-java-may-2025-team-1/config-repo
+          username: ${GIT_USERNAME}
+          password: ${GIT_PASSWORD}
+
+## comment this as long as eureka server is running
+#eureka:
+#  client:
+#    register-with-eureka: false
+#    fetch-registry: false
+
+## Optional: show trace logs for debugging
+#logging:
+#  level:
+#    org.springframework.cloud.config: DEBUG
